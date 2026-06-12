@@ -1,0 +1,7 @@
+<h2>O'chirishni tasdiqlash</h2>
+<p>Rostdan ham "{{ object.nomi }}" kitobini o'chirib tashlamoqchimisiz?</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" style="background-color: red; color: white;">Ha, o'chirilsin</button>
+    <a href="{% url 'kitob_list' %}">Yo'q, bekor qilish</a>
+</form>

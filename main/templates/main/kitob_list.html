@@ -1,0 +1,14 @@
+<h2>Kutubxonamizdagi kitoblar</h2>
+<a href="{% url 'kitob_create' %}">+ Yangi kitob qo'shish</a>
+<hr>
+<ul>
+  {% for kitob in kitoblar %}
+    <li>
+      <strong><a href="{% url 'kitob_detail' kitob.pk %}">{{ kitob.nomi }}</a></strong> — {{ kitob.muallif }}
+      (<a href="{% url 'kitob_update' kitob.pk %}">Tahrirlash</a> |
+       <a href="{% url 'kitob_delete' kitob.pk %}">O'chirish</a>)
+    </li>
+  {% empty %}
+    <li>Hozircha kitoblar yo'q.</li>
+  {% endfor %}
+</ul>
